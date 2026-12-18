@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101a32">
+<title>IELTS Journey — Toward Band 8.0</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#17233d;--muted:#69758d;--line:#e5e9f2;--navy:#101a32;--blue:#4263eb;--teal:#0f9d86;--gold:#e3a008;--red:#d94b5b;--shadow:0 12px 34px rgba(22,35,61,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,#101a32,#233b70);color:#fff;padding:26px max(18px,calc((100vw - 1120px)/2)) 30px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b9c9f5;font-weight:700}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.12;margin:10px 0 8px}.sub{color:#d4def7;max-width:680px;margin:0}
+.headerstats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.stat{background:#ffffff16;border:1px solid #ffffff24;padding:10px 14px;border-radius:13px;min-width:115px}.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:#d4def7}
+main{max-width:1120px;margin:22px auto;padding:0 16px 50px}
+.nav{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}.tab{border:1px solid var(--line);background:#fff;color:var(--muted);padding:10px 15px;border-radius:11px;font-weight:700;white-space:nowrap;cursor:pointer}.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.view{display:none}.view.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow)}.span8{grid-column:span 8}.span4{grid-column:span 4}.span12{grid-column:span 12}
+.card h2{font-size:18px;margin:0 0 12px}.card h3{font-size:15px;margin:0 0 8px}.muted{color:var(--muted)}.big{font-size:28px;font-weight:800;letter-spacing:-.03em}.progress{height:10px;background:#edf0f6;border-radius:20px;overflow:hidden}.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#6b8cff);width:0;border-radius:20px;transition:width .2s}
+.skillrow{display:flex;justify-content:space-between;gap:12px;margin:12px 0 6px;font-size:13px}.skillrow strong{font-weight:700}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}select,input[type="date"],input[type="text"],textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;color:var(--ink)}button{font:inherit}.btn{border:0;background:var(--blue);color:#fff;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}.btn.secondary{background:#eef1ff;color:#314fc5}.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--muted)}.btn.danger{background:#fff0f1;color:#b52f40}
+.daylist{display:grid;gap:12px}.daycard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}.dayhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;background:#fafbfe;border-bottom:1px solid var(--line)}.dayhead strong{font-size:15px}.daybody{padding:14px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.task{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}.tasktop{display:flex;gap:8px;align-items:center;font-weight:800;margin-bottom:7px}.task p{margin:0 0 10px;color:#45516a;font-size:14px}.task label{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);cursor:pointer}.task input{width:18px;height:18px;accent-color:var(--teal)}
+.dayfoot{padding:0 16px 14px}.dayfoot textarea{width:100%;min-height:58px;resize:vertical;font-size:13px}.badge{font-size:11px;padding:4px 8px;border-radius:30px;background:#edf1ff;color:#4059c7;font-weight:800}.badge.done{background:#e5f7f2;color:#087b68}
+.weekgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.weekbox{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff}.weekbox b{display:block;margin-bottom:6px}.weekbox .progress{margin:8px 0}
+.monthgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.metric{padding:15px;border:1px solid var(--line);border-radius:13px}.metric .big{font-size:24px}
+.empty{padding:25px;text-align:center;color:var(--muted)}.hint{background:#fff9e8;border:1px solid #f2dfaa;color:#75550a;border-radius:12px;padding:12px 14px;font-size:13px;margin:14px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(max-width:760px){main{padding:0 12px 35px}.span8,.span4{grid-column:span 12}.weekgrid{grid-template-columns:repeat(2,1fr)}.daybody{grid-template-columns:1fr}.card{padding:15px}.dayhead{align-items:flex-start}.headerstats .stat{flex:1;min-width:90px}}
+@media(max-width:390px){.weekgrid{grid-template-columns:1fr 1fr}.btn{padding:9px 11px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="topline"><div class="eyebrow">Personal IELTS progress tracker</div><div class="eyebrow">55-DAY PLAN</div></div>
+ <h1>Your journey toward IELTS Band 8.0</h1>
+ <p class="sub">Starting point: 5.5–6.0. IELTS-only preparation — documentary listening, New Scientist + IELTS Reading, focused Writing lessons and progressively harder AI Speaking practice.</p>
+ <div class="headerstats">
+  <div class="stat"><b>5.5–6.0</b><span>Current level</span></div><div class="stat"><b>8.0</b><span>Long-term target</span></div><div class="stat"><b id="topDone">0%</b><span>Plan completed</span></div>
+ </div>
+</header>
+<main>
+ <nav class="nav">
+  <button class="tab active" data-view="overview">Overview</button>
+  <button class="tab" data-view="daily">Daily checklist</button>
+  <button class="tab" data-view="weekly">Weekly progress</button>
+  <button class="tab" data-view="monthly">Monthly review</button>
+ </nav>
+
+ <section id="overview" class="view active">
+  <div class="grid">
+   <div class="card span8">
+    <h2>Overall progress</h2><div class="big" id="overallPct">0%</div><div class="progress"><i id="overallBar"></i></div>
+    <p class="muted" id="overallText">0 of 0 study tasks completed.</p>
+    <div class="hint">Tick each skill when you finish it. Your progress is saved automatically on this device in this browser.</div>
+   </div>
+   <div class="card span4">
+    <h2>Today's focus</h2><div id="todayFocus" class="muted">Choose a day in Daily checklist to begin.</div>
+    <button class="btn secondary" style="margin-top:12px" onclick="showView('daily')">Open daily checklist</button>
+   </div>
+   <div class="card span12">
+    <h2>Skill completion</h2>
+    <div id="skillProgress"></div>
+   </div>
+   <div class="card span12">
+    <h2>Weekly snapshot</h2><div class="weekgrid" id="overviewWeeks"></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="daily" class="view">
+  <div class="card">
+   <div class="controls">
+    <label for="daySelect"><strong>Select day</strong></label>
+    <select id="daySelect"></select>
+    <button class="btn ghost" id="prevDay">← Previous</button><button class="btn ghost" id="nextDay">Next →</button>
+    <button class="btn secondary" id="clearDay">Uncheck this day</button>
+   </div>
+   <div id="dayContainer"></div>
+  </div>
+ </section>
+
+ <section id="weekly" class="view">
+  <div class="card">
+   <h2>Weekly progress and review</h2>
+   <p class="muted">At the end of each week, enter Listening, Reading, Writing and Speaking practice band scores. The tracker calculates an estimated overall band when all four are entered, so you can compare progress week by week.</p>
+   <div class="card" style="box-shadow:none;margin:14px 0;border:1px solid var(--line)">
+     <h3>Weekly band-score progress</h3>
+     <p class="muted" style="font-size:13px">Enter your Listening, Reading, Writing and Speaking practice bands below. The chart updates automatically.</p>
+     <div id="weeklyScoreChart" style="width:100%;overflow-x:auto"></div>
+    </div>
+    <div id="weeklyCards" class="daylist"></div>
+  </div>
+ </section>
+
+ <section id="monthly" class="view">
+  <div class="grid">
+   <div class="card span12">
+    <h2>Monthly review</h2>
+    <div class="controls" style="margin-top:10px">
+     <button class="btn secondary" id="exportBackup">Export progress backup</button>
+     <label class="btn ghost" for="importBackup" style="cursor:pointer">Import backup</label>
+     <input id="importBackup" type="file" accept="application/json" style="display:none">
+    </div>
+    <p class="muted">The plan covers 55 days. Month 1 covers Days 1–30; Month 2 covers Days 31–55. Days 49–52 are included as final consolidation days. Record actual progress rather than guessing a band score.</p>
+    <div class="monthgrid" id="monthMetrics"></div>
+   </div>
+   <div class="card span12">
+    <h2>IELTS score tracker</h2>
+    <div class="controls"><label>Date <input type="date" id="scoreDate"></label></div>
+    <div class="monthgrid">
+     <label class="metric">Listening band<br><input type="number" min="0" max="9" step=".5" id="sL" placeholder="e.g. 6.0"></label>
+     <label class="metric">Reading band<br><input type="number" min="0" max="9" step=".5" id="sR" placeholder="e.g. 5.5"></label>
+     <label class="metric">Writing band<br><input type="number" min="0" max="9" step=".5" id="sW" placeholder="e.g. 5.5"></label>
+     <label class="metric">Speaking band<br><input type="number" min="0" max="9" step=".5" id="sS" placeholder="e.g. 6.0"></label>
+    </div>
+    <label style="display:block;margin:12px 0 8px">What improved? What is still holding me back?<textarea id="scoreNote" style="width:100%;min-height:75px" placeholder="Write your reflection..."></textarea></label>
+    <button class="btn" id="saveScore">Save score review</button>
+    <div id="scoreHistory" style="margin-top:14px"></div>
+   </div>
+  </div>
+ </section>
+ <footer>Progress is stored locally in this browser. Export or back up your progress if you clear browser data or change devices.</footer>
+</main>
+<script>
+const PLAN = [{"day": 1, "week": 1, "label": "Mon", "listening": "Johnny Harris: listen once, identify the main argument, then answer 5 IELTS-style detail questions.", "reading": "New Scientist article: identify thesis, paragraph purpose and paraphrases; complete 1 IELTS passage.", "speaking": "AI IELTS Speaking Part 1 diagnostic; note fluency, grammar and vocabulary issues.", "writing": "Learn IELTS Writing assessment criteria and Task 1/Task 2 formats; write a baseline response."}, {"day": 2, "week": 1, "label": "Tue", "listening": "Documentary: practise IELTS note completion; check details against the transcript or captions afterwards.", "reading": "1 IELTS passage: True/False/Not Given; justify each answer with exact evidence.", "speaking": "AI Part 1: answer common exam questions with developed but direct responses.", "writing": "Learn Task 2 question analysis, brainstorming and essay planning; produce 2 plans."}, {"day": 3, "week": 1, "label": "Wed", "listening": "Documentary: practise multiple-choice listening; distinguish distractors from correct information.", "reading": "New Scientist: analyse argument and reference words; complete 1 IELTS passage on matching headings.", "speaking": "AI Part 2: cue card, 1 minute preparation and up to 2 minutes speaking.", "writing": "Learn Task 2 introduction, thesis statement and topic sentences; write an introduction."}, {"day": 4, "week": 1, "label": "Thu", "listening": "Johnny Harris: practise identifying speaker attitude, purpose and opinion.", "reading": "1 IELTS passage: matching information and sentence completion; analyse paraphrases.", "speaking": "AI Part 3: answer opinion questions with reasons and examples.", "writing": "Learn Task 2 body paragraphs: explanation, example and logical development."}, {"day": 5, "week": 1, "label": "Fri", "listening": "Documentary: practise summary/note completion and review missed answers.", "reading": "New Scientist article + 1 IELTS passage; timed reading and evidence-based checking.", "speaking": "AI Speaking mini-mock: Parts 1 and 2; request criterion-based feedback.", "writing": "Learn Task 1 structure (Academic or General Training, according to your test); practise the relevant task."}, {"day": 6, "week": 1, "label": "Sat", "listening": "Review listening error log; replay only the sections linked to mistakes.", "reading": "1 IELTS passage under timed conditions; classify every error.", "speaking": "Weekly AI speaking assessment: Parts 1–3 at beginner-to-standard exam difficulty.", "writing": "Write one IELTS response and correct it using the public band descriptors."}, {"day": 7, "week": 2, "label": "Mon", "listening": "Documentary: practise form, note and sentence completion; focus on exact word limits.", "reading": "1 IELTS passage: multiple choice; locate evidence and explain distractors.", "speaking": "AI Part 1: faster follow-ups and more precise answers.", "writing": "Task 2: analyse agree/disagree prompts and write a clear position."}, {"day": 8, "week": 2, "label": "Tue", "listening": "Johnny Harris: practise map/label or matching-style listening where suitable; create questions from the audio.", "reading": "New Scientist: identify claims, evidence and paraphrase; 1 IELTS passage.", "speaking": "AI Part 2: speak for 2 minutes with a clear structure.", "writing": "Task 2: develop arguments with relevant examples; avoid vague claims."}, {"day": 9, "week": 2, "label": "Wed", "listening": "Documentary: practise identifying changes of opinion and contrasting views.", "reading": "1 IELTS passage: matching headings; explain why other headings do not fit.", "speaking": "AI Part 3: discuss causes, effects and solutions.", "writing": "Task 1: learn how to select and compare key features; write an overview."}, {"day": 10, "week": 2, "label": "Thu", "listening": "Documentary: practise multiple-choice and speaker-attitude questions.", "reading": "1 IELTS passage: Yes/No/Not Given or True/False/Not Given, as appropriate.", "speaking": "AI Speaking: Parts 1–3, standard exam difficulty.", "writing": "Task 2: learn discussion-essay structure and balanced argumentation."}, {"day": 11, "week": 2, "label": "Fri", "listening": "Timed documentary listening set; review answers and transcript evidence.", "reading": "1 IELTS passage timed; track accuracy and time per question.", "speaking": "Full AI Speaking mock; record recurring errors.", "writing": "Timed Task 1 or Task 2 practice; check task achievement/response and cohesion."}, {"day": 12, "week": 2, "label": "Sat", "listening": "Redo the week's most difficult listening question types.", "reading": "New Scientist article + 1 IELTS passage; create a paraphrase list from the text.", "speaking": "Weekly AI assessment: unfamiliar Part 2 topic and more demanding Part 3.", "writing": "Rewrite the weakest paragraph using feedback."}, {"day": 13, "week": 3, "label": "Mon", "listening": "Documentary: practise listening for specific information and paraphrased answers.", "reading": "1 IELTS passage: sentence completion and short-answer questions.", "speaking": "AI Part 1: concise, natural answers with accurate grammar.", "writing": "Task 2: learn advantages/disadvantages essay structure."}, {"day": 14, "week": 3, "label": "Tue", "listening": "Johnny Harris: practise following a long explanation and identifying key stages.", "reading": "New Scientist: identify the writer's argument; 1 IELTS passage on matching information.", "speaking": "AI Part 2: unfamiliar cue card, 2-minute response.", "writing": "Task 1: practise comparisons, trends or key features relevant to your test type."}, {"day": 15, "week": 3, "label": "Wed", "listening": "Documentary: practise identifying attitude, agreement and disagreement.", "reading": "1 IELTS passage: inference and writer's views; justify every answer.", "speaking": "AI Part 3: abstract questions; develop and qualify opinions.", "writing": "Task 2: learn problem-solution essay structure and precise supporting ideas."}, {"day": 16, "week": 3, "label": "Thu", "listening": "Documentary: practise note completion and distractor recognition.", "reading": "New Scientist article + 1 IELTS passage; focus on complex sentence paraphrases.", "speaking": "AI Speaking: full mock with follow-up questions.", "writing": "Task 2: write a complete body paragraph and edit for grammar accuracy."}, {"day": 17, "week": 3, "label": "Fri", "listening": "Timed listening practice using a documentary segment and IELTS-style questions.", "reading": "1 IELTS passage under strict timing; analyse wrong answers.", "speaking": "AI Speaking mock: increase question complexity.", "writing": "Complete one timed IELTS Writing task."}, {"day": 18, "week": 3, "label": "Sat", "listening": "Review listening error categories and retest weak question types.", "reading": "1 IELTS passage; review evidence, vocabulary in context and paraphrasing.", "speaking": "Weekly AI assessment: Parts 1–3, higher difficulty.", "writing": "Write one Task 2 essay plan and one developed body paragraph."}, {"day": 19, "week": 4, "label": "Mon", "listening": "Documentary: practise detailed note-taking and identifying the speaker's purpose.", "reading": "New Scientist: analyse a complex argument + 1 IELTS passage.", "speaking": "AI Part 1: precise answers and spontaneous follow-ups.", "writing": "Task 1: learn the full response structure and overview (match Academic/General Training)."}, {"day": 20, "week": 4, "label": "Tue", "listening": "Johnny Harris: practise recognising contrast, concession and cause/effect.", "reading": "1 IELTS passage: matching features and information.", "speaking": "AI Part 2: 2 minutes, detailed response with clear progression.", "writing": "Task 2: learn discussion essay planning and balanced paragraphs."}, {"day": 21, "week": 4, "label": "Wed", "listening": "Documentary: listen for implied meaning and attitude; answer inference questions.", "reading": "New Scientist: analyse paragraph function + 1 IELTS passage.", "speaking": "AI Part 3: compare viewpoints and discuss implications.", "writing": "Task 2: learn complex sentence control, cohesion and paragraph unity."}, {"day": 22, "week": 4, "label": "Thu", "listening": "Documentary: timed listening practice; check missed details.", "reading": "1 IELTS passage timed; focus on the weakest question type.", "speaking": "AI Speaking: difficult Part 3 questions and follow-up challenges.", "writing": "Task 2: learn problem-solution or two-part question structure."}, {"day": 23, "week": 4, "label": "Fri", "listening": "Documentary: create and answer IELTS-style questions from the content.", "reading": "New Scientist + 1 IELTS passage; timed and fully reviewed.", "speaking": "Full AI Speaking mock; request band-descriptor feedback.", "writing": "Full timed Writing practice: Task 1 + Task 2 in 60 minutes."}, {"day": 24, "week": 4, "label": "Sat", "listening": "Review the listening error log and retest weak points.", "reading": "1 IELTS passage; compare accuracy with Week 1.", "speaking": "Weekly AI assessment: harder unfamiliar topics.", "writing": "Rewrite one full response; track grammar, cohesion and task response issues."}, {"day": 25, "week": 5, "label": "Mon", "listening": "Review the most difficult documentary listening tasks from Weeks 1–4.", "reading": "Redo the most difficult IELTS passage; explain every wrong answer.", "speaking": "AI Speaking mock: Parts 1–3; identify the three biggest weaknesses.", "writing": "Review Task 1 and Task 2 structures; write one timed task."}, {"day": 26, "week": 5, "label": "Tue", "listening": "Documentary: timed listening with IELTS-style questions and detailed review.", "reading": "1 IELTS passage under timed conditions.", "speaking": "AI Part 1: more demanding personal questions and follow-ups.", "writing": "Task 1: complete a timed response."}, {"day": 27, "week": 5, "label": "Wed", "listening": "Johnny Harris: practise attitude, inference and detail questions.", "reading": "New Scientist article + 1 IELTS passage; analyse the author's argument and paraphrases.", "speaking": "AI Part 2: unfamiliar topic, full 2-minute response.", "writing": "Task 2: complete a timed opinion essay."}, {"day": 28, "week": 5, "label": "Thu", "listening": "Complete a full IELTS Listening test; mark and classify errors.", "reading": "Complete a full IELTS Reading test; mark and classify errors.", "speaking": "Full AI IELTS Speaking diagnostic.", "writing": "Full IELTS Writing diagnostic: Task 1 + Task 2, 60 minutes."}, {"day": 29, "week": 5, "label": "Fri", "listening": "Analyse listening errors by section and question type.", "reading": "Analyse reading errors: vocabulary, paraphrase, inference, timing or attention.", "speaking": "Review speaking feedback and transcript; identify patterns.", "writing": "Review writing against IELTS criteria; identify priority corrections."}, {"day": 30, "week": 5, "label": "Sat", "listening": "Targeted listening re-drill based on diagnostic results.", "reading": "Targeted passage practice for the weakest question type.", "speaking": "AI speaking practice focused on the weakest criterion.", "writing": "Rewrite the weakest response and compare it with the first attempt."}, {"day": 31, "week": 6, "label": "Mon", "listening": "Documentary: practise listening for specific information, distractors and paraphrase.", "reading": "1 IELTS passage: True/False/Not Given; prove answers with evidence.", "speaking": "AI Part 1: fluent, accurate answers under exam conditions.", "writing": "Task 1: timed response with clear overview and accurate comparisons."}, {"day": 32, "week": 6, "label": "Tue", "listening": "Johnny Harris: practise note completion and following a structured explanation.", "reading": "1 IELTS passage: matching headings and paragraph purpose.", "speaking": "AI Part 2: 2-minute response with natural development.", "writing": "Task 2: agree/disagree essay; clear position throughout."}, {"day": 33, "week": 6, "label": "Wed", "listening": "Documentary: practise multiple choice and speaker attitude.", "reading": "New Scientist article + 1 IELTS passage; focus on inference and vocabulary in context.", "speaking": "AI Part 3: discuss advantages, disadvantages and consequences.", "writing": "Task 2: discussion essay; present both views and your position."}, {"day": 34, "week": 6, "label": "Thu", "listening": "Documentary: timed listening; review with transcript and error log.", "reading": "1 IELTS passage timed; improve scanning and answer location.", "speaking": "AI Speaking: full mock, standard-to-high difficulty.", "writing": "Task 2: problem-solution essay; develop specific solutions."}, {"day": 35, "week": 6, "label": "Fri", "listening": "Full IELTS Listening test under exam conditions.", "reading": "Full IELTS Reading test under exam conditions.", "speaking": "Full AI IELTS Speaking mock.", "writing": "Full IELTS Writing test: Task 1 + Task 2, 60 minutes."}, {"day": 36, "week": 6, "label": "Sat", "listening": "Analyse every listening error and retest the weak question types.", "reading": "Analyse reading errors and time management.", "speaking": "AI practice on the weakest speaking criterion.", "writing": "Rewrite the lowest-scoring paragraph or response."}, {"day": 37, "week": 7, "label": "Mon", "listening": "Documentary: identify nuanced opinions, implied meaning and speaker attitude.", "reading": "1 IELTS passage: difficult inference and writer's views questions.", "speaking": "AI Part 3: abstract topics; support and qualify opinions.", "writing": "Task 2: develop nuanced arguments and counterarguments."}, {"day": 38, "week": 7, "label": "Tue", "listening": "Johnny Harris: practise following complex arguments and precise details.", "reading": "New Scientist article + 1 IELTS passage; analyse dense academic paraphrases.", "speaking": "AI Part 2: unfamiliar cue card; 2 minutes with precise examples.", "writing": "Task 1: improve selection of key features and comparisons."}, {"day": 39, "week": 7, "label": "Wed", "listening": "Documentary: timed listening with varied speakers and accents.", "reading": "1 IELTS passage timed; aim for accuracy before increasing speed.", "speaking": "AI Part 3: evaluate opposing viewpoints and hypothetical situations.", "writing": "Task 2: precise vocabulary, collocations and grammatical range."}, {"day": 40, "week": 7, "label": "Thu", "listening": "Documentary: answer challenging IELTS-style questions without subtitles first.", "reading": "1 IELTS passage; focus on the question type with the lowest accuracy.", "speaking": "AI Speaking: full mock with challenging follow-up questions.", "writing": "Edit an essay for task response, cohesion, lexical precision and grammar."}, {"day": 41, "week": 7, "label": "Fri", "listening": "Full IELTS Listening test; analyse all incorrect answers.", "reading": "Full IELTS Reading test; analyse all incorrect answers.", "speaking": "Full AI Speaking mock under exam conditions.", "writing": "Full timed Writing test: Task 1 + Task 2."}, {"day": 42, "week": 7, "label": "Sat", "listening": "Retest the weakest listening section/question types.", "reading": "Retest the weakest reading question types with a fresh passage.", "speaking": "Weekly AI assessment: high difficulty, unfamiliar topics and spontaneous follow-ups.", "writing": "Rewrite the weakest essay and track repeated errors."}, {"day": 43, "week": 8, "label": "Mon", "listening": "Documentary: IELTS-style listening practice; focus on accuracy and detail.", "reading": "Full IELTS Reading test under timed conditions.", "speaking": "AI Speaking mock #1: full exam format.", "writing": "Writing mock #1: Task 1 + Task 2, 60 minutes."}, {"day": 44, "week": 8, "label": "Tue", "listening": "Analyse listening mock; replay sections linked to mistakes.", "reading": "Analyse reading mock; locate textual evidence for every wrong answer.", "speaking": "Review AI feedback and transcript; select 3 priorities.", "writing": "Review writing using IELTS criteria; create a correction list."}, {"day": 45, "week": 8, "label": "Wed", "listening": "Johnny Harris or another documentary: difficult listening questions and detailed review.", "reading": "Full IELTS Reading test under timed conditions.", "speaking": "AI Speaking mock #2: unfamiliar and abstract topics.", "writing": "Writing mock #2: different Task 1 and Task 2 prompts."}, {"day": 46, "week": 8, "label": "Thu", "listening": "Compare listening performance across mocks; retest recurring errors.", "reading": "Compare reading performance; check accuracy and time management.", "speaking": "Review speaking recordings; improve fluency, precision and development.", "writing": "Rewrite the weakest essay; check task response and grammatical accuracy."}, {"day": 47, "week": 8, "label": "Fri", "listening": "Final full Listening practice under exam conditions.", "reading": "Final full Reading practice under exam conditions.", "speaking": "AI Speaking mock #3: challenging full exam simulation.", "writing": "Final full Writing practice; apply the personal checklist."}, {"day": 48, "week": 8, "label": "Sat", "listening": "Light documentary listening; review only key error patterns.", "reading": "One IELTS passage without pressure; review strategy, not volume.", "speaking": "Speak with AI on familiar topics; focus on calm, clear delivery.", "writing": "Review writing corrections and best responses; avoid heavy new material."}, {"day": 53, "week": 9, "label": "Day 53", "listening": "Review your listening error log and complete a short documentary-based listening task.", "reading": "Review your reading error log and complete 1 IELTS passage.", "speaking": "Final AI Speaking mock; review key feedback.", "writing": "Review and polish your best IELTS Task 1 and Task 2 responses."}, {"day": 54, "week": 9, "label": "Day 54", "listening": "Light documentary listening; no intensive test.", "reading": "One IELTS passage without pressure; review key strategies.", "speaking": "Short, relaxed AI IELTS conversation on familiar exam topics.", "writing": "Review your personal IELTS Writing checklist and recurring corrections."}, {"day": 55, "week": 9, "label": "Day 55 — EVE OF EXAM", "listening": "No intensive listening practice; rest.", "reading": "No timed reading; trust your preparation.", "speaking": "Optional light English conversation only.", "writing": "No writing practice; rest and prepare for the exam."},{"day": 49, "week": 9, "label": "Day 49 — Consolidate Listening", "listening": "Review your listening error log. Revisit difficult Johnny Harris/documentary sections and retest the same question types.", "reading": "Complete 1 IELTS Reading passage; analyse every incorrect answer and identify the paraphrase or evidence you missed.", "speaking": "AI Speaking: practise the weakest part from your previous mock, with challenging follow-up questions.", "writing": "Rewrite one previously corrected IELTS paragraph, focusing on grammar accuracy and clear development."}, {"day": 50, "week": 9, "label": "Day 50 — Consolidate Reading", "listening": "Complete a focused documentary listening task; identify attitude, purpose and key details.", "reading": "Complete 1 timed IELTS Reading passage. Review question types that repeatedly lower your score.", "speaking": "AI Speaking: Part 2 and Part 3 on unfamiliar topics; review fluency and answer development.", "writing": "Practise one IELTS Writing task under time pressure; check it against the relevant assessment criteria."}, {"day": 51, "week": 9, "label": "Day 51 — Consolidate Writing and Speaking", "listening": "Listen to a documentary segment and answer detail and inference questions.", "reading": "Complete 1 IELTS Reading passage and prove each answer with text evidence.", "speaking": "AI full Speaking mock; compare feedback with earlier weeks and record recurring issues.", "writing": "Write or rewrite a complete IELTS response. Focus on the weakest criterion from your latest feedback."}, {"day": 52, "week": 9, "label": "Day 52 — Pre-final Review", "listening": "Review your top listening mistakes; do a short targeted retest, not a full heavy session.", "reading": "Complete 1 IELTS Reading passage at a comfortable pace and review your error log.", "speaking": "AI Speaking: final practice on your two weakest areas; keep answers clear and controlled.", "writing": "Review your personal Writing checklist and corrected examples; avoid memorising model essays."}];
+const KEYS = ["listening","reading","speaking","writing"];
+const TITLES = {listening:"🎧 Listening",reading:"📖 Reading",speaking:"🗣️ Speaking",writing:"✍️ Writing"};
+const STORE="ielts_band8_tracker_v1";
+let state=loadState();
+function loadState(){try{return JSON.parse(localStorage.getItem(STORE))||{checks:{},notes:{},reviews:{},scores:[]}}catch(e){return {checks:{},notes:{},reviews:{},scores:[]}}}
+function save(){localStorage.setItem(STORE,JSON.stringify(state));renderAll()}
+function taskKey(day,key){return day+"_"+key}
+function isChecked(day,key){return !!state.checks[taskKey(day,key)]}
+function completedForDay(day){return KEYS.filter(k=>isChecked(day,k)).length}
+function percent(n,d){return d?Math.round(n/d*100):0}
+function weekDays(w){return PLAN.filter(d=>d.week===w)}
+function weekStats(w){let ds=weekDays(w),done=ds.reduce((a,d)=>a+completedForDay(d.day),0);return {done,total:ds.length*4,pct:percent(done,ds.length*4),days:ds.length}}
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.view===id))}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+function renderOverview(){
+ let done=PLAN.reduce((a,d)=>a+completedForDay(d.day),0),total=PLAN.length*4,p=percent(done,total);
+ document.getElementById("overallPct").textContent=p+"%";document.getElementById("overallBar").style.width=p+"%";
+ document.getElementById("overallText").textContent=done+" of "+total+" skill tasks completed across "+PLAN.length+" scheduled days.";
+ document.getElementById("topDone").textContent=p+"%";
+ document.getElementById("skillProgress").innerHTML=KEYS.map(k=>{let n=PLAN.filter(d=>isChecked(d.day,k)).length;return `<div class="skillrow"><strong>${TITLES[k]}</strong><span>${n}/${PLAN.length} days · ${percent(n,PLAN.length)}%</span></div><div class="progress"><i style="width:${percent(n,PLAN.length)}%"></i></div>`}).join("");
+ document.getElementById("overviewWeeks").innerHTML=Array.from({length:9},(_,i)=>{let s=weekStats(i+1);return `<div class="weekbox"><b>Week ${i+1}</b><span class="muted">${s.done}/${s.total} tasks</span><div class="progress"><i style="width:${s.pct}%"></i></div><strong>${s.pct}%</strong></div>`}).join("");
+ let first=PLAN.find(d=>completedForDay(d.day)<4)||PLAN[0];
+ document.getElementById("todayFocus").innerHTML=`<strong>Day ${first.day} · ${htmlSafe(first.label)}</strong><p>${TITLES[KEYS.find(k=>!isChecked(first.day,k))||"listening"]}: continue your scheduled IELTS work.</p>`;
+}
+function htmlSafe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderDay(){
+ let sel=document.getElementById("daySelect"),day=Number(sel.value||1),d=PLAN.find(x=>x.day===day)||PLAN[0];
+ document.getElementById("dayContainer").innerHTML=`<div class="dayhead"><div><strong>Day ${d.day} — ${htmlSafe(d.label)}</strong><div class="muted">Week ${d.week<=8?d.week:"Final days"} · ${completedForDay(d.day)}/4 completed</div></div><span class="badge ${completedForDay(d.day)===4?"done":""}">${completedForDay(d.day)===4?"Completed":"In progress"}</span></div><div class="daybody">${KEYS.map(k=>`<div class="task"><div class="tasktop">${TITLES[k]}</div><p>${htmlSafe(d[k])}</p><label><input type="checkbox" data-day="${d.day}" data-key="${k}" ${isChecked(d.day,k)?"checked":""}> Mark as completed</label></div>`).join("")}</div><div class="dayfoot"><label class="muted" for="note${d.day}">Daily notes / mistakes / vocabulary</label><textarea id="note${d.day}" placeholder="What did you find difficult? What will you correct?">${htmlSafe(state.notes[d.day]||"")}</textarea></div>`;
+ document.querySelectorAll("#dayContainer input[type=checkbox]").forEach(cb=>cb.addEventListener("change",()=>{state.checks[taskKey(cb.dataset.day,cb.dataset.key)]=cb.checked;save()}));
+ document.getElementById("note"+d.day).addEventListener("input",e=>{state.notes[d.day]=e.target.value;localStorage.setItem(STORE,JSON.stringify(state))});
+ document.getElementById("prevDay").disabled=day===PLAN[0].day;document.getElementById("nextDay").disabled=day===PLAN[PLAN.length-1].day;
+}
+function weeklyOverall(r){
+ let vals=["listeningBand","readingBand","writingBand","speakingBand"]
+   .map(k=>r[k]===""||r[k]===undefined?null:Number(r[k]))
+   .filter(v=>v!==null&&!Number.isNaN(v));
+ if(vals.length!==4)return "—";
+ return (Math.round((vals.reduce((a,b)=>a+b,0)/4)*2)/2).toFixed(1);
+}
+
+function renderWeeklyChart(){
+ const fields=[
+  {key:"listeningBand",name:"Listening",color:"#4263eb"},
+  {key:"readingBand",name:"Reading",color:"#0f9d86"},
+  {key:"writingBand",name:"Writing",color:"#d18b16"},
+  {key:"speakingBand",name:"Speaking",color:"#9861c9"}
+ ];
+ const W=760,H=280,L=42,R=18,T=18,B=38,plotW=W-L-R,plotH=H-T-B;
+ const y=v=>T+(9-v)/9*plotH, x=i=>L+i*plotW/8;
+ let grid=Array.from({length:10},(_,i)=>{
+  let val=9-i, yy=y(val);
+  return `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#e8ecf3" />
+   <text x="${L-10}" y="${yy+4}" text-anchor="end" font-size="11" fill="#69758d">${val}</text>`;
+ }).join("");
+ let labels=Array.from({length:9},(_,i)=>`<text x="${x(i)}" y="${H-12}" text-anchor="middle" font-size="11" fill="#69758d">W${i+1}</text>`).join("");
+ let lines=fields.map(f=>{
+  let pts=[];
+  for(let w=1;w<=9;w++){
+   let v=state.reviews[w]?.[f.key];
+   if(v!==""&&v!==undefined&&Number.isFinite(Number(v)))pts.push({w,v:Number(v)});
+  }
+  let path=pts.map((p,i)=>`${i?"L":"M"} ${x(p.w-1)} ${y(p.v)}`).join(" ");
+  let dots=pts.map(p=>`<circle cx="${x(p.w-1)}" cy="${y(p.v)}" r="4" fill="${f.color}"><title>Week ${p.w}: ${p.v.toFixed(1)}</title></circle>`).join("");
+  return `<path d="${path}" fill="none" stroke="${f.color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${dots}`;
+ }).join("");
+ let legend=fields.map(f=>`<span style="display:inline-flex;align-items:center;gap:6px;margin:5px 12px 0 0;font-size:12px"><i style="width:9px;height:9px;border-radius:50%;background:${f.color}"></i>${f.name}</span>`).join("");
+ document.getElementById("weeklyScoreChart").innerHTML=
+  `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly IELTS skill band scores from 0 to 9" style="width:100%;min-width:320px;max-width:760px;height:auto">${grid}${labels}${lines}</svg><div>${legend}</div>`;
+}
+
+function renderWeekly(){
+ document.getElementById("weeklyCards").innerHTML=Array.from({length:9},(_,i)=>{
+  let w=i+1,s=weekStats(w),r=state.reviews[w]||{};
+  return `<div class="daycard">
+   <div class="dayhead"><div><strong>Week ${w}</strong><div class="muted">${s.done}/${s.total} tasks · ${s.pct}% completed</div></div><span class="badge ${s.pct===100?"done":""}">${s.pct===100?"Complete":"Progress"}</span></div>
+   <div style="padding:14px 16px">
+    <div class="progress"><i style="width:${s.pct}%"></i></div>
+    <h3 style="margin-top:16px">Weekly IELTS practice scores</h3>
+    <p class="muted" style="font-size:13px;margin:0 0 10px">Enter your practice band scores from a timed test or an honest assessment. Use 0–9 in 0.5 steps.</p>
+    <div class="monthgrid">
+     <label class="metric">🎧 Listening band<input type="number" min="0" max="9" step=".5" data-review="${w}" data-field="listeningBand" value="${htmlSafe(r.listeningBand??"")}" placeholder="e.g. 6.5" style="width:100%;margin-top:6px"></label>
+     <label class="metric">📖 Reading band<input type="number" min="0" max="9" step=".5" data-review="${w}" data-field="readingBand" value="${htmlSafe(r.readingBand??"")}" placeholder="e.g. 6.0" style="width:100%;margin-top:6px"></label>
+     <label class="metric">✍️ Writing band<input type="number" min="0" max="9" step=".5" data-review="${w}" data-field="writingBand" value="${htmlSafe(r.writingBand??"")}" placeholder="e.g. 5.5" style="width:100%;margin-top:6px"></label>
+     <label class="metric">🗣️ Speaking band<input type="number" min="0" max="9" step=".5" data-review="${w}" data-field="speakingBand" value="${htmlSafe(r.speakingBand??"")}" placeholder="e.g. 6.0" style="width:100%;margin-top:6px"></label>
+    </div>
+    <div class="metric" style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <div><strong>Estimated overall band</strong><div class="muted" style="font-size:12px">Calculated when all four scores are entered</div></div>
+      <div class="big" data-overall="${w}">${weeklyOverall(r)}</div>
+    </div>
+    <div class="monthgrid" style="margin-top:12px">
+     <label class="metric">Listening feedback<input type="text" data-review="${w}" data-field="listening" value="${htmlSafe(r.listening||"")}" placeholder="What went well / errors" style="width:100%;margin-top:6px"></label>
+     <label class="metric">Reading feedback<input type="text" data-review="${w}" data-field="reading" value="${htmlSafe(r.reading||"")}" placeholder="Question types to improve" style="width:100%;margin-top:6px"></label>
+     <label class="metric">Speaking feedback<input type="text" data-review="${w}" data-field="speaking" value="${htmlSafe(r.speaking||"")}" placeholder="Fluency, grammar, vocabulary" style="width:100%;margin-top:6px"></label>
+     <label class="metric">Writing feedback<input type="text" data-review="${w}" data-field="writing" value="${htmlSafe(r.writing||"")}" placeholder="Task response, cohesion, grammar" style="width:100%;margin-top:6px"></label>
+    </div>
+    <label style="display:block;margin-top:12px">Priority for next week<textarea data-review="${w}" data-field="priority" style="width:100%;min-height:55px;margin-top:6px" placeholder="The one weakness I will focus on...">${htmlSafe(r.priority||"")}</textarea></label>
+   </div></div>`;
+ }).join("");
+ document.querySelectorAll("[data-review]").forEach(el=>el.addEventListener("input",()=>{
+  let w=el.dataset.review,f=el.dataset.field;
+  state.reviews[w]=state.reviews[w]||{};
+  state.reviews[w][f]=el.value;
+  localStorage.setItem(STORE,JSON.stringify(state));
+  let output=document.querySelector(`[data-overall="${w}"]`);
+  if(output)output.textContent=weeklyOverall(state.reviews[w]);
+  renderWeeklyChart();
+ }));
+}
+function renderMonthly(){
+ const months=[{name:"Month 1 · Days 1–30",from:1,to:30},{name:"Month 2 · Days 31–55",from:31,to:55}];
+ document.getElementById("monthMetrics").innerHTML=months.map(m=>{let ds=PLAN.filter(d=>d.day>=m.from&&d.day<=m.to),done=ds.reduce((a,d)=>a+completedForDay(d.day),0),total=ds.length*4;return `<div class="metric"><h3>${m.name}</h3><div class="big">${percent(done,total)}%</div><div class="progress"><i style="width:${percent(done,total)}%"></i></div><p class="muted">${done}/${total} scheduled skill tasks checked off.</p></div>`}).join("");
+ document.getElementById("scoreHistory").innerHTML=state.scores.length?state.scores.slice().reverse().map(s=>`<div class="metric" style="margin-bottom:8px"><strong>${htmlSafe(s.date)}</strong><p class="muted">L ${htmlSafe(s.l||"—")} · R ${htmlSafe(s.r||"—")} · W ${htmlSafe(s.w||"—")} · S ${htmlSafe(s.s||"—")}</p><p>${htmlSafe(s.note||"")}</p></div>`).join(""):"<p class='muted'>No score reviews saved yet.</p>";
+}
+function renderAll(){renderOverview();renderDay();renderWeekly();renderWeeklyChart();renderMonthly()}
+function init(){
+ let sel=document.getElementById("daySelect");sel.innerHTML=PLAN.map(d=>`<option value="${d.day}">Day ${d.day} — ${htmlSafe(d.label)}</option>`).join("");
+ sel.addEventListener("change",renderDay);
+ document.getElementById("prevDay").addEventListener("click",()=>{sel.value=Math.max(PLAN[0].day,Number(sel.value)-1);renderDay()});
+ document.getElementById("nextDay").addEventListener("click",()=>{sel.value=Math.min(PLAN[PLAN.length-1].day,Number(sel.value)+1);renderDay()});
+ document.getElementById("clearDay").addEventListener("click",()=>{let n=Number(sel.value);KEYS.forEach(k=>delete state.checks[taskKey(n,k)]);save()});
+ document.getElementById("saveScore").addEventListener("click",()=>{let s={date:document.getElementById("scoreDate").value||new Date().toISOString().slice(0,10),l:document.getElementById("sL").value,r:document.getElementById("sR").value,w:document.getElementById("sW").value,s:document.getElementById("sS").value,note:document.getElementById("scoreNote").value};state.scores.push(s);localStorage.setItem(STORE,JSON.stringify(state));["sL","sR","sW","sS","scoreNote"].forEach(id=>document.getElementById(id).value="");renderMonthly()});
+ 
+ document.getElementById("exportBackup").addEventListener("click",()=>{
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="ielts-progress-backup.json";a.click();URL.revokeObjectURL(url);
+ });
+ document.getElementById("importBackup").addEventListener("change",async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+   const imported=JSON.parse(await file.text());
+   if(!imported||typeof imported!=="object"||!imported.checks||!imported.reviews)throw new Error("Invalid backup");
+   state={checks:imported.checks||{},notes:imported.notes||{},reviews:imported.reviews||{},scores:imported.scores||[]};
+   localStorage.setItem(STORE,JSON.stringify(state));renderAll();alert("Progress backup imported.");
+  }catch(err){alert("Could not import this backup file.");}
+  e.target.value="";
+ });
+
+ document.getElementById("scoreDate").value=new Date().toISOString().slice(0,10);
+ renderAll();
+}
+init();
+</script>
+</body>
+</html>
